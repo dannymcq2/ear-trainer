@@ -1,0 +1,75 @@
+.gst-root {
+  --gst-bg: var(--bg);
+  --gst-surface: var(--surface-2);
+  --gst-text: var(--text);
+  --gst-text-dim: var(--text-muted);
+  --gst-border: var(--border);
+  --gst-amber: var(--highlight);
+  --gst-green: #4a7c6f;
+  --gst-clip: var(--danger);
+
+  color: var(--gst-text);
+  background: var(--surface);
+  border: 1px solid var(--gst-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+.gst-transport { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+.gst-play-btn,
+.gst-reset-btn {
+  background: transparent;
+  border: 1px solid var(--gst-border);
+  color: var(--gst-text);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gst-play-btn { border-color: var(--gst-amber); color: var(--gst-amber); }
+.gst-play-btn:hover, .gst-reset-btn:hover { background: var(--gst-surface); }
+
+.gst-status {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gst-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gst-stages { display: flex; flex-direction: column; gap: 14px; }
+
+.gst-stage {
+  background: var(--gst-surface);
+  border: 1px solid var(--gst-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.gst-stage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.gst-stage-label { font-size: 13px; color: var(--gst-text-dim); }
+.gst-stage-readout { display: flex; align-items: center; gap: 8px; }
+
+.gst-db {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+  text-align: right;
+}
+
+.gst-clip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gst-border); }
+.gst-clip-dot--active { background: var(--gst-clip); }
+.gst-slider { width: 100%; accent-color: var(--gst-amber); }
+
+.gst-meter-track { height: 4px; border-radius: 2px; background: var(--gst-bg); margin-top: 10px; overflow: hidden; }
+.gst-meter-fill { height: 100%; background: var(--gst-green); transition: width 60ms linear; }
+.gst-meter-fill--clip { background: var(--gst-clip); }
+
+.mode-tabs { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.gain-lab { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 2rem; }
