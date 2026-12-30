@@ -3,6 +3,7 @@ import Challenge from './components/Challenge.jsx';
 import ScoreBoard from './components/ScoreBoard.jsx';
 import TrackPicker from './components/TrackPicker.jsx';
 import DifficultySelector from './components/DifficultySelector.jsx';
+import GainStageTrainer from './components/GainStageTrainer.jsx';
 import { playback, resumeContext, loadAudioBuffer } from './audio/playback.js';
 import { createEqEffect } from './audio/eqEngine.js';
 import { createCompressorEffect } from './audio/compEngine.js';
@@ -40,6 +41,7 @@ const STEM_TRACKS = {
 };
 
 export default function App() {
+  const [mode, setMode] = useState('quiz');
   const [challenge, setChallenge] = useState(null);
   const [stats, setStats] = useState(getStats);
   const [submitted, setSubmitted] = useState(false);
@@ -200,9 +202,34 @@ export default function App() {
       <header className="app-header">
         <h1>Null State</h1>
         <p className="tagline">EQ · level · stage · cancel</p>
+        <nav className="mode-tabs">
+          {[
+            ['quiz', 'Quiz'],
+            ['lab', 'Gain Lab'],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`btn-secondary${mode === id ? ' active' : ''}`}
+              aria-pressed={mode === id}
+              onClick={() => {
+                if (id === 'lab') stopAll();
+                setMode(id);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
       </header>
 
-      <main className="app-main">
+      {mode === 'lab' && (
+        <div className="gain-lab">
+          <GainStageTrainer />
+        </div>
+      )}
+
+      <main className="app-main" style={mode === 'quiz' ? undefined : { display: 'none' }}>
         <aside className="sidebar">
           <section className="setup-panel">
             <h2>Session</h2>
